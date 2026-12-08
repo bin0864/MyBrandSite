@@ -2,7 +2,7 @@ import React from 'react'
 import Logo from '../common/Logo'
 import { useTranslation } from 'react-i18next'
 
-const menuIds = [
+const menus = [
   'about',
   'business',
   'sustain',
@@ -12,28 +12,22 @@ const menuIds = [
 ]
 
 const Header = () => {
-  const [t, i18n] = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const menus = t('header.menus', {
     returnObjects: true
   })
 
-  const changeLang = (lang) => {
+  const changeLang = async (lang) => {
     if (lang === i18n.language) return
 
-    const html = document.documentElement
+    await i18n.changeLanguage(lang)
 
-    html.classList.add('lang-fade')
+    localStorage.setItem('lang', lang)
 
-    setTimeout(async () => {
-      try {
-        await i18n.changeLanguage(lang)
-        localStorage.setItem('lang', lang)
-        html.lang = lang
-      } finally {
-        html.classList.remove('lang-fade')
-      }
-    }, 250)
+    document.documentElement.lang = lang
+
+    console.log('변경된 언어:', i18n.language)
   }
 
   return (
@@ -45,7 +39,7 @@ const Header = () => {
 
         <nav>
           <ul className="gnb">
-            {menuIds.map((menu, index) => (
+            {menus.map((menu, index) => (
               <li key={menu}>
                 <a href={`#${menu}`}>
                   {menus[index]}

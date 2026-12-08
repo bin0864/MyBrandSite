@@ -1,12 +1,31 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-ul { list-style: none; }
-a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
-button { font: inherit; cursor: pointer; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
 :root {
-  --inner: 1440px;   /* 디자인 1920 중 콘텐츠 폭 */
-  --point: #1e6bff;  /* 포인트 색 */
+  --inner: 1440px;
+  --point: #1e6bff;
   --gray-bg: #f3f3f3;
 }
 
@@ -16,23 +35,47 @@ body {
   line-height: 1.5;
 }
 
-/* 2) 공통 */
 .inner {
   width: 100%;
   max-width: var(--inner);
   margin: 0 auto;
   padding: 0 20px;
 }
-.section { padding: 120px 0; }
-.section.gray { background: var(--gray-bg); }
 
-/* 로고 (Logo 컴포넌트, 헤더·푸터 공통): 마크 22×22 = 흰 막대 + 파란 막대 */
-.logo { display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; line-height: 1; color: #fff; }
-.logo .mark { display: flex; gap: 4px; }
-.logo .mark span { width: 9px; height: 22px; background: #fff; }
-.logo .mark span + span { background: var(--point); }
+.section {
+  padding: 120px 0;
+}
 
-.header{
+.section.gray {
+  background: var(--gray-bg);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+.logo .mark {
+  display: flex;
+  gap: 4px;
+}
+
+.logo .mark span {
+  width: 9px;
+  height: 22px;
+  background: #fff;
+}
+
+.logo .mark span + span {
+  background: var(--point);
+}
+
+.header {
   position: fixed;
   top: 0;
   left: 0;
@@ -41,15 +84,62 @@ body {
   background: transparent;
 }
 
-.header .inner{
-  max-width: var(--header-inner);
+.header .inner {
+  max-width: var(--inner);
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 110px;
 }
 
-.gnb{
+.gnb {
   display: flex;
+  align-items: center;
   gap: 48px;
+}
+
+.gnb li a {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.gnb li a:hover {
+  color: var(--point);
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang button {
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #999;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.lang button.active {
+  color: var(--point);
+  font-weight: 700;
+}
+
+.lang button:hover {
+  color: var(--point);
+}
+
+body {
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+html.lang-fade body {
+  opacity: 0.3;
 }
