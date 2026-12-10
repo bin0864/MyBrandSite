@@ -461,3 +461,66 @@ html.lang-fade .footer {
     gap: 6px;
   }
 }
+
+.about .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 80px;
+  border-top: 1px solid #ddd;
+}
+
+.about .stat {
+  padding: 40px 30px;
+  border-right: 1px solid #ddd;
+}
+
+.about .stat:first-child {
+  padding-left: 0;
+}
+
+.about .stat:last-child {
+  border-right: none;
+}
+
+.about .stat-number {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #111;
+}
+
+.about .stat-number strong {
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.about .stat-number span {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.about .stat p {
+  margin-top: 16px;
+  font-size: 15px;
+  color: #777;
+}
+
+@media (max-width: 768px) {
+  .about .stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 48px;
+  }
+
+  .about .stat {
+    padding: 24px 16px;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .about .stat:first-child {
+    padding-left: 16px;
+  }
+}
