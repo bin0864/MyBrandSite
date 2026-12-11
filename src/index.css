@@ -25,8 +25,16 @@ button {
 
 :root {
   --inner: 1440px;
+  --header-inner: 1440px;
+  --header-height: 110px;
+  --header-scrolled-height: 70px;
   --point: #1e6bff;
   --gray-bg: #f3f3f3;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-scrolled-height);
 }
 
 body {
@@ -70,6 +78,7 @@ body {
   width: 9px;
   height: 22px;
   background: #fff;
+  transition: background-color 0.6s ease;
 }
 
 .logo .mark span + span {
@@ -83,15 +92,31 @@ body {
   width: 100%;
   z-index: 10;
   background: transparent;
+  border-bottom: 1px solid transparent;
   color: #fff;
+  animation: headerDown 0.8s ease-in-out;
+  transition:
+    background-color 0.6s ease-in-out,
+    color 0.6s ease-in-out,
+    border-color 0.6s ease-in-out;
 }
 
 .header .inner {
-  max-width: var(--inner);
   display: flex;
+  max-width: var(--header-inner);
   justify-content: space-between;
   align-items: center;
-  height: 110px;
+  height: var(--header-height);
+  transition:
+    height 0.6s ease-in-out,
+    padding 0.6s ease-in-out;
+}
+
+.header .logo {
+  transform-origin: left center;
+  transition:
+    color 0.6s ease-in-out,
+    transform 0.6s ease-in-out;
 }
 
 .gnb {
@@ -112,29 +137,50 @@ body {
   color: var(--point);
 }
 
-.lang {
+.header .lang {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-.lang button {
+.header .lang button {
   padding: 4px 0;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: inherit;
+  opacity: 0.5;
   font-size: 14px;
   font-weight: 500;
-  transition: color 0.25s ease;
+  transition: opacity 0.3s ease;
 }
 
-.lang button.active {
-  color: #fff;
+.header .lang button:hover {
+  opacity: 0.8;
+}
+
+.header .lang button.active {
+  opacity: 1;
   font-weight: 700;
 }
 
-.lang button:hover {
-  color: #fff;
+.header.scrolled {
+  background-color: #fff;
+  border-bottom-color: #dcdcdc;
+  color: #1a1a1a;
+}
+
+.header.scrolled .inner {
+  height: var(--header-scrolled-height);
+  padding: 0 80px;
+}
+
+.header.scrolled .logo {
+  color: #1a1a1a;
+  transform: scale(0.85);
+}
+
+.header.scrolled .logo .mark span:first-child {
+  background-color: #1a1a1a;
 }
 
 .header .gnb,
@@ -190,7 +236,7 @@ html.lang-fade .footer {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 110px;
+  padding-top: var(--header-height);
   padding-bottom: 100px;
 }
 
@@ -222,18 +268,6 @@ html.lang-fade .footer {
   color: rgba(255, 255, 255, 0.85);
 }
 
-@keyframes textFade {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .hero .controls {
   position: absolute;
   bottom: 60px;
@@ -259,12 +293,7 @@ html.lang-fade .footer {
   color: #fff;
 }
 
-.hero .count span {
-  font-size: 14px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.6);
-}
-
+.hero .count span,
 .hero .count strong:last-child {
   font-size: 14px;
   font-weight: 400;
@@ -293,16 +322,6 @@ html.lang-fade .footer {
 
 .hero .bar .fill.paused {
   animation-play-state: paused;
-}
-
-@keyframes slideProgress {
-  from {
-    width: 0;
-  }
-
-  to {
-    width: 100%;
-  }
 }
 
 .hero .buttons {
@@ -347,6 +366,84 @@ html.lang-fade .footer {
   outline-offset: 4px;
 }
 
+.about .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 80px;
+  border-top: 1px solid #ddd;
+}
+
+.about .stat {
+  padding: 40px 30px;
+  border-right: 1px solid #ddd;
+}
+
+.about .stat:first-child {
+  padding-left: 0;
+}
+
+.about .stat:last-child {
+  border-right: none;
+}
+
+.about .stat-number {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #111;
+}
+
+.about .stat-number strong {
+  font-size: clamp(36px, 4vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.about .stat-number span {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.about .stat p {
+  margin-top: 16px;
+  font-size: 15px;
+  color: #777;
+}
+
+@keyframes headerDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes textFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideProgress {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
 @media (max-width: 1200px) {
   .gnb {
     gap: 24px;
@@ -354,6 +451,10 @@ html.lang-fade .footer {
 
   .gnb li a {
     font-size: 14px;
+  }
+
+  .header.scrolled .inner {
+    padding: 0 40px;
   }
 
   .hero .text {
@@ -370,8 +471,13 @@ html.lang-fade .footer {
 }
 
 @media (max-width: 768px) {
-  .header .inner {
-    height: 80px;
+  :root {
+    --header-height: 80px;
+    --header-scrolled-height: 64px;
+  }
+
+  .header.scrolled .inner {
+    padding: 0 20px;
   }
 
   .header .gnb {
@@ -387,7 +493,7 @@ html.lang-fade .footer {
   }
 
   .hero .inner {
-    padding-top: 80px;
+    padding-top: var(--header-height);
     padding-bottom: 100px;
   }
 
@@ -442,6 +548,25 @@ html.lang-fade .footer {
   .hero .buttons button:first-child {
     font-size: 10px;
   }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .about .stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 48px;
+  }
+
+  .about .stat {
+    padding: 24px 16px;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .about .stat:first-child {
+    padding-left: 16px;
+  }
 }
 
 @media (max-width: 375px) {
@@ -462,65 +587,18 @@ html.lang-fade .footer {
   }
 }
 
-.about .stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 80px;
-  border-top: 1px solid #ddd;
+.btn.sm {
+  border: none;
+  font-size: 16px;
+  border-bottom: 1px solid #111;
+  border-radius: 0;
+  padding: 5px 10px;
+  font-weight: bold;
+  cursor: pointer;
 }
-
-.about .stat {
-  padding: 40px 30px;
-  border-right: 1px solid #ddd;
+.btn.sm:hover {
+  color:inherit
 }
-
-.about .stat:first-child {
-  padding-left: 0;
-}
-
-.about .stat:last-child {
-  border-right: none;
-}
-
-.about .stat-number {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  color: #111;
-}
-
-.about .stat-number strong {
-  font-size: clamp(36px, 4vw, 64px);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.about .stat-number span {
-  font-size: 24px;
-  font-weight: 500;
-}
-
-.about .stat p {
-  margin-top: 16px;
-  font-size: 15px;
-  color: #777;
-}
-
-@media (max-width: 768px) {
-  .about .stats {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 48px;
-  }
-
-  .about .stat {
-    padding: 24px 16px;
-    border-right: none;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .about .stat:first-child {
-    padding-left: 16px;
-  }
+.btn.sm::before {
+  display: none;
 }
