@@ -14,6 +14,7 @@ const menuIds = [
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef(null)
+  const changingRef = useRef(false)
 
   const { t, i18n } = useTranslation()
 
@@ -21,22 +22,26 @@ const Header = () => {
     returnObjects: true
   })
 
-  const changeLang = (lang) => {
-    if (lang === i18n.language) return
+  const changeLang = async (lang) => {
+    if (lang === i18n.language || changingRef.current) return
+
+    changingRef.current = true
 
     const html = document.documentElement
 
     html.classList.add('lang-fade')
 
-    setTimeout(async () => {
-      try {
-        await i18n.changeLanguage(lang)
-        localStorage.setItem('lang', lang)
-        html.lang = lang
-      } finally {
-        html.classList.remove('lang-fade')
-      }
-    }, 250)
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 250))
+
+      await i18n.changeLanguage(lang)
+
+      localStorage.setItem('lang', lang)
+      html.lang = lang
+    } finally {
+      html.classList.remove('lang-fade')
+      changingRef.current = false
+    }
   }
 
   useEffect(() => {
@@ -73,8 +78,8 @@ const Header = () => {
 
   return (
     <header
-      className={isScrolled ? 'header scrolled' : 'header'}
       ref={headerRef}
+      className={isScrolled ? 'header scrolled' : 'header'}
     >
       <div className="inner">
         <h1>
@@ -83,10 +88,10 @@ const Header = () => {
 
         <nav>
           <ul className="gnb">
-            {menus.map((menu, index) => (
-              <li key={menuIds[index]}>
-                <a href={`#${menuIds[index]}`}>
-                  {menu}
+            {menuIds.map((id, index) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  {menus[index]}
                 </a>
               </li>
             ))}

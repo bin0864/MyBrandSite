@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 const images = [
@@ -19,8 +19,6 @@ const Hero = () => {
   const [current, setCurrent] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)
 
-  const remainingTime = useRef(DELAY)
-
   const goNext = () => {
     setCurrent((prev) => (prev + 1) % slides.length)
   }
@@ -28,29 +26,6 @@ const Hero = () => {
   const goPrev = () => {
     setCurrent((prev) => (prev - 1 + slides.length) % slides.length)
   }
-
-  useEffect(() => {
-    remainingTime.current = DELAY
-  }, [current])
-
-  useEffect(() => {
-    if (!isPlaying) return
-
-    const startTime = performance.now()
-
-    const timer = setTimeout(() => {
-      setCurrent((prev) => (prev + 1) % slides.length)
-    }, remainingTime.current)
-
-    return () => {
-      clearTimeout(timer)
-
-      remainingTime.current = Math.max(
-        0,
-        remainingTime.current - (performance.now() - startTime)
-      )
-    }
-  }, [isPlaying, current, slides.length])
 
   const slide = slides[current]
 
@@ -67,9 +42,7 @@ const Hero = () => {
 
       <div className="inner">
         <div className="text" key={current}>
-          <p className="eyebrow">
-            {slide.eyebrow}
-          </p>
+          <p className="eyebrow">{slide.eyebrow}</p>
 
           <h1>
             {slide.title[0]}
@@ -98,6 +71,7 @@ const Hero = () => {
               key={current}
               className={isPlaying ? 'fill' : 'fill paused'}
               style={{ animationDuration: `${DELAY}ms` }}
+              onAnimationEnd={goNext}
             />
           </div>
 

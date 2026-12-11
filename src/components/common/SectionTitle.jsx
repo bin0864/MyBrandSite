@@ -1,4 +1,5 @@
 import React from 'react'
+import Button from './Button'
 
 const SectionTitle = ({
   eyebrow,
@@ -24,12 +25,12 @@ const SectionTitle = ({
         </h2>
 
         {linkText && (
-          <a
+          <Button
             href={linkHref}
-            className={`btn ${linkClass}`.trim()}
+            className={linkClass}
           >
             {linkText}
-          </a>
+          </Button>
         )}
       </div>
     </div>
