@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Logo from '../common/Logo'
 import { useTranslation } from 'react-i18next'
 
@@ -12,6 +12,8 @@ const menus = [
 ]
 
 const Header = () => {
+  const [isScrolled, setIsScrolled]=useState(false)
+
   const { t, i18n } = useTranslation()
 
   const menus = t('header.menus', {
@@ -29,6 +31,22 @@ const Header = () => {
 
     console.log('변경된 언어:', i18n.language)
   }
+
+  useEffect(()=>{
+    const headerH=headerRef.current.offsetHegiht
+
+    const onScroll=()=>{
+      const hero=document.querySelector('.hero')
+      const heroBottom=hero ? hero.offsetHegiht-headerH:0
+
+      setIsScrolled(window.scrollY > heroBottom)
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll)
+
+    return ()=> window.removeEventListener('scroll', onScroll)
+  },[])
 
   return (
     <header className='header'>

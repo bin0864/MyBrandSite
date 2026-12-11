@@ -1,8 +1,8 @@
 import React from 'react'
 
-const Button = () => {
+const Button = ({herf='#',className='', children}) => {
   return (
-    <div>Button</div>
+    <a herf={herf} className={`btn ${className}`}>{children}</a>
   )
 }
 
